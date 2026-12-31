@@ -6,218 +6,420 @@
   <title>Studio Prompt Video AI — Pro</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #121a30;
-      --panel-2: #18223d;
-      --text: #e8eefc;
-      --muted: #9fb0d3;
-      --line: #29385f;
-      --accent: #4f8cff;
-      --accent-2: #19c37d;
-      --warn: #f5b942;
-      --danger: #ef5b5b;
+      --bg:#080d1a; --panel:#0f172a; --panel2:#16213b; --line:#273659;
+      --text:#e8eefc; --muted:#97a8c9; --accent:#2563eb; --accent2:#3b82f6;
+      --ok:#16a34a; --ok2:#22c55e;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 16, 32, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 20px;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    h1 { margin: 0 0 4px; font-size: 1.25rem; color: #7cb0ff; }
-    .meta { font-size: 0.88rem; color: var(--muted); }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 20px 0 16px;
-    }
-    input, select {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.92rem;
-    }
-    input { flex: 1; min-width: 220px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .badge {
-      align-self: flex-start;
-      background: var(--panel-2);
-      color: #9ec5ff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .title { margin: 0; font-size: 1.02rem; }
-    .prompt {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      color: #d6e4ff;
-      white-space: pre-wrap;
-      flex: 1;
-    }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.copied { background: var(--accent-2); color: #062116; }
-    .empty {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-      color: var(--muted);
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1160px;margin:0 auto;padding:20px}
+    h1{margin:0;font-size:1.45rem;font-weight:700}
+    .sub{margin:4px 0 14px;color:var(--muted);font-size:.9rem}
+    .topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+    button,input,select,textarea{font:inherit;border-radius:8px;border:1px solid var(--line)}
+    button{cursor:pointer;padding:9px 14px;font-weight:600;color:var(--text);background:var(--panel2)}
+    button.primary{background:var(--accent);border-color:var(--accent2);color:#fff}
+    button.success{background:var(--ok);border-color:var(--ok2);color:#fff}
+    button.ghost{background:var(--panel)}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .tab.active{background:var(--accent);border-color:var(--accent2);color:#fff}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+    .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:block;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
+    input,select,textarea{width:100%;background:var(--bg);color:var(--text);padding:10px 12px}
+    textarea{min-height:92px;resize:vertical}
+    .mt{margin-top:14px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .scene{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+    .pill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:.78rem;color:#9ec5ff}
+    .toast{position:fixed;right:18px;bottom:18px;background:var(--panel2);border:1px solid var(--ok2);color:#dcfce7;padding:10px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .hidden{display:none}
+    @media(max-width:860px){.grid4,.grid2{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Studio Prompt Video AI — Pro</h1>
-      <div id="status" class="meta">Memuat tren terbaru dari data/trends.json...</div>
-    </div>
-  </header>
+  <div class="wrap">
+    <h1>Studio Prompt Video AI — Pro</h1>
+    <div class="sub" id="metaLine">Generator Ide Cerita • Konsistensi Karakter • Storyboard • Start/End Frame • Voiceover • Export</div>
 
-  <main class="wrap">
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Cari judul atau kata kunci prompt..." />
-      <select id="category">
-        <option value="ALL">Semua Kategori</option>
-      </select>
+    <div class="topbar">
+      <button class="primary" id="btnSave">Simpan Proyek</button>
+      <button class="ghost" id="btnExportJson">Export JSON</button>
+      <button class="ghost" id="btnImportJson">Import JSON</button>
+      <button class="success" id="btnDownloadTxt">Unduh Semua (.txt)</button>
+      <button class="ghost" id="btnSyncTrends">Sync Tren Repo</button>
+      <button class="ghost" id="btnBuildScenes">Generate Storyboard</button>
+      <input type="file" id="fileJson" accept="application/json" class="hidden" />
     </div>
-    <div id="list" class="grid"></div>
-  </main>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="ide">1. Ide &amp; Preset</button>
+      <button class="tab" data-tab="karakter">2. Karakter</button>
+      <button class="tab" data-tab="storyboard">3. Storyboard &amp; Prompt</button>
+      <button class="tab" data-tab="voiceover">4. Voiceover</button>
+      <button class="tab" data-tab="export">5. Export</button>
+    </div>
+
+    <section class="card" id="panel-ide">
+      <div class="presets">
+        <button type="button" data-preset="drama">Preset: Drama Pendek</button>
+        <button type="button" data-preset="affiliate">Preset: Affiliate Fashion</button>
+        <button type="button" data-preset="edukasi">Preset: Edukasi / Motivasi</button>
+      </div>
+      <div class="grid4">
+        <div><label>Judul Proyek</label><input id="title" placeholder="Contoh: Etalase Jelita — Gamis Raincoat" /></div>
+        <div><label>Format / Genre</label><input id="genre" placeholder="UGC Affiliate / Drama Rural" /></div>
+        <div>
+          <label>Rasio Aspek</label>
+          <select id="ratio">
+            <option value="9:16 Vertikal (TikTok / Reels / Shorts)">9:16 Vertikal (TikTok / Reels / Shorts)</option>
+            <option value="16:9 Horizontal (YouTube / Flow)">16:9 Horizontal (YouTube / Flow)</option>
+            <option value="1:1 Persegi (Feed)">1:1 Persegi (Feed)</option>
+          </select>
+        </div>
+        <div>
+          <label>Gaya Visual Utama</label>
+          <select id="style">
+            <option value="Realistis Smartphone (Alami &amp; UGC)">Realistis Smartphone (Alami &amp; UGC)</option>
+            <option value="Sinematik Drama (Lighting Dramatis)">Sinematik Drama (Lighting Dramatis)</option>
+            <option value="Editorial Fashion (Golden Hour)">Editorial Fashion (Golden Hour)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid4 mt">
+        <div><label>Jumlah Adegan Otomatis</label><input type="number" id="sceneCount" min="1" max="12" value="5" /></div>
+      </div>
+      <div class="mt"><label>Ide Cerita / Logline / Pesan Utama</label><textarea id="idea" placeholder="Tulis hook, konflik, atau keunggulan produk..."></textarea></div>
+      <div class="grid2 mt">
+        <div><label>Lokasi &amp; Suasana Utama (Setting)</label><textarea id="setting" placeholder="Contoh: Teras rumah saat hujan rintik, cahaya sore hangat"></textarea></div>
+        <div><label>Negative Prompt Global</label><textarea id="negative" placeholder="blurry, distorted hands, watermark, extra limbs, text overlay"></textarea></div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="panel-karakter">
+      <div class="row">
+        <div><strong>Konsistensi Karakter (Anchor Prompt)</strong><div class="sub" style="margin:0">Dipakai otomatis di setiap Start/End Frame.</div></div>
+        <button class="primary" id="btnAddChar">+ Tambah Karakter</button>
+      </div>
+      <div id="charList"></div>
+    </section>
+
+    <section class="card hidden" id="panel-storyboard">
+      <div class="row">
+        <div><strong>Storyboard &amp; Start/End Frame</strong><div class="sub" style="margin:0">Siap disalin ke Flow / Omni Video AI.</div></div>
+        <button class="primary" id="btnRegenScenes">Susun Ulang Adegan</button>
+      </div>
+      <div id="sceneList"></div>
+    </section>
+
+    <section class="card hidden" id="panel-voiceover">
+      <div class="row">
+        <div><strong>Naskah Voiceover &amp; Narasi</strong><div class="sub" style="margin:0">Sinkron dengan jumlah adegan aktif.</div></div>
+        <button class="primary" id="btnCopyVO">Salin Semua Narasi</button>
+      </div>
+      <div id="voList"></div>
+    </section>
+
+    <section class="card hidden" id="panel-export">
+      <label>Pratinjau Paket Lengkap (.txt)</label>
+      <textarea id="exportPreview" style="min-height:320px" class="mono"></textarea>
+    </section>
+  </div>
+  <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const statusEl = document.getElementById('status');
-    const listEl = document.getElementById('list');
-    const searchEl = document.getElementById('search');
-    const categoryEl = document.getElementById('category');
-    let trendsData = [];
+    const KEY = 'studio_prompt_pro_online_v1';
+    const PRESETS = {
+      drama: { title:'BOSS CANTIK BAIK HATI — Eps 1', genre:'Drama Pendek Rural', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Sinematik Drama (Lighting Dramatis)', sceneCount:5, idea:'Wanita dermawan membantu warga desa menghadapi masalah mendadak dengan akhir mengharukan.', setting:'Halaman rumah kayu di pedesaan saat senja, cahaya hangat', negative:'blurry, distorted face, extra fingers, watermark, subtitles' },
+      affiliate: { title:'Etalase Jelita — Gamis Raincoat', genre:'UGC Affiliate Fashion', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Realistis Smartphone (Alami & UGC)', sceneCount:5, idea:'Hook hujan tiba-tiba, uji bahan anti air menetes, detail jahitan, ajakan cek keranjang kuning.', setting:'Jalan komplek teduh saat gerimis, pencahayaan natural', negative:'bad anatomy, plastic skin, logo overlay, text, lowres' },
+      edukasi: { title:'Konsistensi Kreator Faceless', genre:'Edukasi & Motivasi', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Editorial Fashion (Golden Hour)', sceneCount:4, idea:'Satu sistem kecil yang dikerjakan rutin setiap hari mengalahkan semangat sesaat.', setting:'Meja kerja minimalis dekat jendela, sinar pagi lembut', negative:'cluttered, noisy, watermark, deformed hands' }
+    };
 
-    function render() {
-      const q = searchEl.value.trim().toLowerCase();
-      const cat = categoryEl.value;
-      const filtered = trendsData.filter(item => {
-        const matchCat = cat === 'ALL' || item.category === cat;
-        const matchText = !q ||
-          (item.title || '').toLowerCase().includes(q) ||
-          (item.prompt || '').toLowerCase().includes(q) ||
-          (item.category || '').toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
+    const defaultState = () => ({
+      ...PRESETS.affiliate,
+      characters: [{ name:'Jelita (Tokoh Utama)', desc:'Wanita Indonesia usia 28 tahun, hijab voal rapi, ekspresi ramah, konsisten di semua frame' }],
+      scenes: [],
+      lastSync: null
+    });
 
-      if (!filtered.length) {
-        listEl.innerHTML = '<div class="empty">Tidak ada prompt yang cocok dengan filter.</div>';
-        return;
+    function isPlainObject(v){ return v !== null && typeof v === 'object' && !Array.isArray(v); }
+
+    function normalizeState(raw){
+      const base = defaultState();
+      if(!isPlainObject(raw)) return base;
+
+      const characters = Array.isArray(raw.characters)
+        ? raw.characters.filter(isPlainObject).map((c,i)=>({
+            name: typeof c.name === 'string' ? c.name : `Karakter ${i+1}`,
+            desc: typeof c.desc === 'string' ? c.desc : ''
+          }))
+        : base.characters;
+
+      const scenes = Array.isArray(raw.scenes)
+        ? raw.scenes.filter(isPlainObject).map((s,i)=>({
+            no: Number.isFinite(Number(s.no)) ? Number(s.no) : i+1,
+            beat: typeof s.beat === 'string' ? s.beat : `Adegan ${i+1}`,
+            startFrame: typeof s.startFrame === 'string' ? s.startFrame : '',
+            endFrame: typeof s.endFrame === 'string' ? s.endFrame : '',
+            vo: typeof s.vo === 'string' ? s.vo : ''
+          }))
+        : [];
+
+      const sceneCount = Math.max(1, Math.min(12, Number(raw.sceneCount) || base.sceneCount));
+
+      return {
+        title: typeof raw.title === 'string' ? raw.title : base.title,
+        genre: typeof raw.genre === 'string' ? raw.genre : base.genre,
+        ratio: typeof raw.ratio === 'string' ? raw.ratio : base.ratio,
+        style: typeof raw.style === 'string' ? raw.style : base.style,
+        sceneCount,
+        idea: typeof raw.idea === 'string' ? raw.idea : base.idea,
+        setting: typeof raw.setting === 'string' ? raw.setting : base.setting,
+        negative: typeof raw.negative === 'string' ? raw.negative : base.negative,
+        lastSync: typeof raw.lastSync === 'string' ? raw.lastSync : null,
+        characters: characters.length ? characters : base.characters,
+        scenes
+      };
+    }
+
+    function writeStorage(payload){
+      try{
+        localStorage.setItem(KEY, JSON.stringify(payload));
+        return true;
+      }catch(err){
+        console.warn('Gagal menyimpan ke localStorage:', err);
+        return false;
       }
+    }
 
-      listEl.innerHTML = '';
-      filtered.forEach(item => {
-        const card = document.createElement('article');
-        card.className = 'card';
+    let state = loadState();
+    const $ = id => document.getElementById(id);
 
-        const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = item.category || 'Umum';
+    function toast(msg){
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 1600);
+    }
 
-        const title = document.createElement('h2');
-        title.className = 'title';
-        title.textContent = item.title || 'Tanpa Judul';
+    function loadState(){
+      try{
+        const rawText = localStorage.getItem(KEY);
+        if(!rawText) return defaultState();
+        return normalizeState(JSON.parse(rawText));
+      }catch(err){
+        console.warn('State lokal rusak, kembali ke default:', err);
+        return defaultState();
+      }
+    }
 
-        const promptBox = document.createElement('div');
-        promptBox.className = 'prompt';
-        promptBox.textContent = item.prompt || '';
+    function saveState(msg='Proyek tersimpan'){
+      const ok = writeStorage(state);
+      toast(ok ? msg : 'Tersimpan di memori (storage penuh/diblokir)');
+    }
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = 'Salin Prompt';
-        btn.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(item.prompt || '');
-            btn.textContent = 'Tersalin!';
-            btn.classList.add('copied');
-            setTimeout(() => {
-              btn.textContent = 'Salin Prompt';
-              btn.classList.remove('copied');
-            }, 1500);
-          } catch {
-            btn.textContent = 'Gagal salin';
-          }
-        });
+    function syncInputs(){
+      ['title','genre','ratio','style','sceneCount','idea','setting','negative'].forEach(k => $(k).value = state[k] ?? '');
+      const syncTxt = state.lastSync ? ` • Tren: ${new Date(state.lastSync).toLocaleString('id-ID')}` : '';
+      $('metaLine').textContent = `Generator Ide Cerita • Konsistensi Karakter • Storyboard • Start/End Frame • Voiceover • Export${syncTxt}`;
+    }
 
-        card.append(badge, title, promptBox, btn);
-        listEl.appendChild(card);
+    function readInputs(){
+      ['title','genre','ratio','style','idea','setting','negative'].forEach(k => state[k] = $(k).value);
+      state.sceneCount = Math.max(1, Math.min(12, Number($('sceneCount').value) || 5));
+    }
+
+    function charAnchor(){ return state.characters.map(c=>`${c.name}: ${c.desc}`).join(' | '); }
+
+    function createScenesData(){
+      readInputs();
+      const beats = ['Hook Pembuka','Detail / Konflik','Demonstrasi / Klimaks','Reaksi & Bukti','CTA Penutup'];
+      const anchor = charAnchor();
+      const prevScenes = Array.isArray(state.scenes) ? state.scenes : [];
+      state.scenes = Array.from({length: state.sceneCount}, (_,i) => {
+        const beat = beats[i % beats.length];
+        const base = `${state.ratio}, ${state.style}, setting: ${state.setting || 'natural'}. Subject: ${anchor || 'consistent subject'}.`;
+        return {
+          no: i+1,
+          beat,
+          startFrame: `${base} Start frame: ${beat} — ${state.idea || 'opening shot'}. --no ${state.negative || 'blurry'}`,
+          endFrame: `${base} End frame: after motion transition, clear result of ${beat}. --no ${state.negative || 'blurry'}`,
+          vo: prevScenes[i]?.vo || `[Adegan ${i+1} - ${beat}] ${state.idea ? state.idea.split('.')[0] : 'Narasi singkat.'}`
+        };
       });
     }
 
-    async function loadTrends() {
-      try {
+    function buildScenes(){
+      createScenesData();
+      saveState('Storyboard diperbarui');
+      renderAll();
+    }
+
+    function copyText(txt){ navigator.clipboard?.writeText(txt).then(()=>toast('Disalin ke clipboard')); }
+
+    function triggerDownload(content, mime, filename){
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    }
+
+    async function syncTrends(){
+      try{
         const res = await fetch('data/trends.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if(!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-        trendsData = Array.isArray(data.trends) ? data.trends : [];
-
-        const updatedText = data.updated_at
-          ? new Date(data.updated_at).toLocaleString('id-ID')
-          : '-';
-        statusEl.textContent = `Sumber: ${data.source || 'trends.json'} • Terakhir diperbarui: ${updatedText}`;
-
-        const categories = [...new Set(trendsData.map(t => t.category).filter(Boolean))];
-        categories.forEach(cat => {
-          const opt = document.createElement('option');
-          opt.value = cat;
-          opt.textContent = cat;
-          categoryEl.appendChild(opt);
-        });
-
-        render();
-      } catch (err) {
-        statusEl.textContent = 'Gagal memuat data/trends.json (' + err.message + ')';
-        listEl.innerHTML = '<div class="empty">Periksa apakah file data/trends.json sudah ada di branch main.</div>';
+        state.lastSync = data.updated_at || new Date().toISOString();
+        if(Array.isArray(data.trends) && data.trends.length){
+          const existing = new Set(state.characters.map(c => c.name));
+          data.trends.forEach(t => {
+            if(!isPlainObject(t)) return;
+            const label = `Tren: ${t.title || 'Item'}`;
+            if(!existing.has(label) && state.characters.length < 12){
+              state.characters.push({ name: label, desc: typeof t.prompt === 'string' ? t.prompt : '' });
+              existing.add(label);
+            }
+          });
+        }
+        saveState('Tersinkron dengan data/trends.json');
+        syncInputs();
+        renderChars();
+      }catch(e){
+        toast('Gagal sync tren: ' + e.message);
       }
     }
 
-    searchEl.addEventListener('input', render);
-    categoryEl.addEventListener('change', render);
-    loadTrends();
+    function renderChars(){
+      $('charList').innerHTML = state.characters.map((c,i)=>`
+        <div class="scene">
+          <div class="grid2">
+            <div><label>Nama / Peran</label><input data-c="name" data-i="${i}" value="${esc(c.name)}"></div>
+            <div><label>Deskripsi Visual Tetap</label><input data-c="desc" data-i="${i}" value="${esc(c.desc)}"></div>
+          </div>
+        </div>`).join('');
+      $('charList').querySelectorAll('input').forEach(el=>{
+        el.oninput = ()=>{
+          state.characters[el.dataset.i][el.dataset.c] = el.value;
+          writeStorage(state);
+        };
+      });
+    }
+
+    function renderScenes(){
+      if(!Array.isArray(state.scenes) || !state.scenes.length) createScenesData();
+      $('sceneList').innerHTML = state.scenes.map((s,i)=>`
+        <div class="scene">
+          <div class="row"><span class="pill">Adegan ${s.no} • ${esc(s.beat)}</span><button type="button" data-copy-s="${i}">Salin Start+End</button></div>
+          <div class="grid2 mt">
+            <div><label>Start Frame</label><textarea data-s="startFrame" data-i="${i}" class="mono">${esc(s.startFrame)}</textarea></div>
+            <div><label>End Frame</label><textarea data-s="endFrame" data-i="${i}" class="mono">${esc(s.endFrame)}</textarea></div>
+          </div>
+        </div>`).join('');
+      $('sceneList').querySelectorAll('textarea').forEach(el=>{
+        el.oninput = ()=>{
+          state.scenes[el.dataset.i][el.dataset.s] = el.value;
+          writeStorage(state);
+        };
+      });
+      $('sceneList').querySelectorAll('[data-copy-s]').forEach(btn=>{
+        btn.onclick = ()=>{
+          const s = state.scenes[btn.dataset.copyS];
+          copyText(`START:\n${s.startFrame}\n\nEND:\n${s.endFrame}`);
+        };
+      });
+    }
+
+    function renderVO(){
+      $('voList').innerHTML = state.scenes.map((s,i)=>`
+        <div class="scene">
+          <label>Voiceover Adegan ${s.no} (${esc(s.beat)})</label>
+          <textarea data-vo="${i}">${esc(s.vo)}</textarea>
+        </div>`).join('');
+      $('voList').querySelectorAll('textarea').forEach(el=>{
+        el.oninput = ()=>{
+          state.scenes[el.dataset.vo].vo = el.value;
+          writeStorage(state);
+        };
+      });
+    }
+
+    function buildTxt(){
+      return [
+        `JUDUL: ${state.title}`, `GENRE: ${state.genre}`, `RASIO: ${state.ratio}`, `GAYA: ${state.style}`,
+        `IDE: ${state.idea}`, `SETTING: ${state.setting}`, `NEGATIVE: ${state.negative}`, '',
+        '=== KARAKTER & REFERENSI ===', ...state.characters.map(c=>`- ${c.name}: ${c.desc}`), '',
+        '=== STORYBOARD ===',
+        ...state.scenes.flatMap(s=>[`[${s.no}] ${s.beat}`, `Start: ${s.startFrame}`, `End: ${s.endFrame}`, `VO: ${s.vo}`, ''])
+      ].join('\n');
+    }
+
+    function renderAll(){
+      syncInputs();
+      renderChars();
+      renderScenes();
+      renderVO();
+      $('exportPreview').value = buildTxt();
+    }
+
+    function esc(v=''){
+      return String(v).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    document.querySelectorAll('.tab').forEach(btn=> btn.onclick = ()=>{
+      document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      ['ide','karakter','storyboard','voiceover','export'].forEach(t=> $('panel-'+t).classList.toggle('hidden', t!==btn.dataset.tab));
+      if(btn.dataset.tab==='export') $('exportPreview').value = buildTxt();
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(btn=> btn.onclick = ()=>{
+      const preset = PRESETS[btn.dataset.preset];
+      if(!preset) return;
+      state = normalizeState({ ...state, ...preset, scenes: [] });
+      buildScenes();
+      toast('Preset diterapkan');
+    });
+
+    $('btnAddChar').onclick = ()=>{ state.characters.push({name:'Karakter Baru', desc:''}); saveState('Karakter ditambahkan'); renderChars(); };
+    $('btnSave').onclick = ()=>{ readInputs(); saveState('Proyek tersimpan'); };
+    $('btnSyncTrends').onclick = syncTrends;
+    $('btnBuildScenes').onclick = ()=>{ buildScenes(); document.querySelector('[data-tab="storyboard"]').click(); };
+    $('btnRegenScenes').onclick = buildScenes;
+    $('btnCopyVO').onclick = ()=> copyText(state.scenes.map(s=>s.vo).join('\n\n'));
+    $('btnExportJson').onclick = ()=> triggerDownload(JSON.stringify(state, null, 2), 'application/json', 'studio-proyek.json');
+    $('btnDownloadTxt').onclick = ()=> triggerDownload(buildTxt(), 'text/plain;charset=utf-8', 'studio-prompt-lengkap.txt');
+    $('btnImportJson').onclick = ()=> $('fileJson').click();
+    $('fileJson').onchange = async e=>{
+      const f = e.target.files?.[0];
+      if(!f) return;
+      try{
+        if(f.size > 2 * 1024 * 1024) throw new Error('Ukuran file melebihi 2 MB');
+        const parsed = JSON.parse(await f.text());
+        if(!isPlainObject(parsed)) throw new Error('Format JSON harus berupa objek proyek');
+        const hasValidArray =
+          (parsed.characters === undefined || Array.isArray(parsed.characters)) &&
+          (parsed.scenes === undefined || Array.isArray(parsed.scenes));
+        if(!hasValidArray) throw new Error('Field characters atau scenes bukan array');
+        state = normalizeState(parsed);
+        saveState('Proyek diimpor');
+        renderAll();
+      }catch(err){
+        toast('Gagal impor JSON: ' + (err.message || 'file tidak valid'));
+      }finally{
+        e.target.value = '';
+      }
+    };
+
+    renderAll();
   </script>
 </body>
 </html>
