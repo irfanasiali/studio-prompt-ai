@@ -1,0 +1,24 @@
+{
+  "updated_at": "2026-12-31T08:15:00Z",
+  "source": "github-pages-live",
+  "trends": [
+    {
+      "id": 1,
+      "title": "Drama Pendek Vertikal 9:16",
+      "category": "Storytelling",
+      "prompt": "Vertical 9:16 cinematic shot, consistent character, dramatic lighting, emotional expression, realistic Indonesian setting."
+    },
+    {
+      "id": 2,
+      "title": "Affiliate Fashion Hijab Golden Hour",
+      "category": "Affiliate",
+      "prompt": "Realistic smartphone vertical 9:16 photo, woman wearing pastel gamis and voal hijab, walking in a flower garden at golden hour."
+    },
+    {
+      "id": 3,
+      "title": "Hook Video Motivasi Singkat",
+      "category": "Motivasi",
+      "prompt": "Vertical 9:16 moody close-up, warm morning light through window, calm atmosphere, shallow depth of field."
+    }
+  ]
+}
