@@ -69,6 +69,7 @@
         <button type="button" data-preset="drama">Preset: Drama Pendek</button>
         <button type="button" data-preset="affiliate">Preset: Affiliate Fashion</button>
         <button type="button" data-preset="edukasi">Preset: Edukasi / Motivasi</button>
+        <button type="button" class="primary" id="btnAutoHantu">Isi Otomatis "Hantu yang Baik"</button>
       </div>
       <div class="grid4">
         <div><label>Judul Proyek</label><input id="title" placeholder="Contoh: Etalase Jelita — Gamis Raincoat" /></div>
@@ -133,16 +134,77 @@
 
   <script>
     const KEY = 'studio_prompt_pro_online_v1';
+    const HANTU_TEMPLATE = {
+      title: 'hantu yang baik',
+      genre: 'Drama Pendek / Horor Komedi',
+      ratio: '9:16 Vertikal (TikTok / Reels / Shorts)',
+      style: 'Sinematik Drama (Lighting Dramatis)',
+      sceneCount: 5,
+      idea: 'Sosok hantu ramah di desa yang tidak menakut-nakuti warga, justru menyalakan lentera saat hujan deras, membantu motor mogok, dan mengantar pulang dengan selamat.',
+      setting: 'Jalan desa dan pos ronda saat hujan deras malam hari, pantulan lampu hangat di aspal basah, kabut tipis',
+      negative: 'blurry, distorted face, extra fingers, gore, scary jumpscare, watermark, subtitles, lowres',
+      characters: [
+        { name: 'Mbak Putih (Hantu Baik)', desc: 'Sosok hantu wanita muda Indonesia bergaun putih lembut semi-transparan tipis, wajah pucat ramah tanpa ekspresi menyeramkan, rambut panjang tergerai rapi, aura cahaya hangat lembut, konsisten di semua frame' },
+        { name: 'Rudi (Warga Desa)', desc: 'Pria Indonesia usia 30-an, jaket parasut gelap, helm, ekspresi panik lalu lega dan bersyukur, konsisten di semua frame' }
+      ],
+      scenes: [
+        {
+          no: 1, beat: 'Hook Pembuka',
+          startFrame: '9:16 vertical, cinematic drama lighting, wet village road at night. Rudi stops panicked as heavy rain pours; faint warm glow appears ahead. --no blurry, gore, jumpscare',
+          endFrame: '9:16 vertical, cinematic drama lighting. Mbak Putih stands calmly holding a glowing lantern, gentle friendly smile, rain drops refracting warm light. --no blurry, distorted face, watermark',
+          vo: 'Jangan lari dulu... di jalan gelap ini, yang muncul bukan teror, tapi lentera.'
+        },
+        {
+          no: 2, beat: 'Detail / Konflik',
+          startFrame: '9:16 vertical, cinematic drama lighting. Rudi tries kicking his stalled motorbike while his grocery bag slips toward a flooded curb. --no blurry, extra limbs',
+          endFrame: '9:16 vertical, cinematic drama lighting. Mbak Putih floats smoothly beside the bike, lifting the grocery bag safely onto the dry porch. --no blurry, scary face',
+          vo: 'Saat motor mogok dan belanjaan hampir hanyut, tangannya justru menyelamatkan semuanya.'
+        },
+        {
+          no: 3, beat: 'Demonstrasi / Klimaks',
+          startFrame: '9:16 vertical, cinematic drama lighting. Rudi shields his eyes expecting an attack as Mbak Putih guides him toward the lit pos ronda. --no blurry, gore',
+          endFrame: '9:16 vertical, cinematic drama lighting. Both reach the dry pos ronda; Mbak Putih hands over a dry towel with a soft nod. --no blurry, distorted hands',
+          vo: 'Ia menuntun sampai pos ronda yang hangat, tanpa satu pun teriakan.'
+        },
+        {
+          no: 4, beat: 'Reaksi & Bukti',
+          startFrame: '9:16 vertical, cinematic drama lighting. Close-up of Rudi\'s relieved face looking at the glowing lantern and warm cup of tea on the wooden table. --no text, watermark',
+          endFrame: '9:16 vertical, cinematic drama lighting. Rudi smiles warmly and raises the cup in thanks while Mbak Putih watches gently from the doorway. --no blurry, lowres',
+          vo: 'Ternyata yang paling menakutkan bukan yang tak terlihat, tapi hati yang lupa berterima kasih.'
+        },
+        {
+          no: 5, beat: 'CTA Penutup',
+          startFrame: '9:16 vertical, cinematic drama lighting. Dawn breaks over the misty village road; Mbak Putih slowly fades into soft golden morning light. --no scary, gore',
+          endFrame: '9:16 vertical, cinematic drama lighting. Wide shot of peaceful wet village street in golden sunrise, calm hopeful mood. --no watermark, subtitles',
+          vo: 'Pagi datang, ia pamit dalam cahaya. Kebaikan selalu menemukan jalannya.'
+        }
+      ]
+    };
+
     const PRESETS = {
-      drama: { title:'BOSS CANTIK BAIK HATI — Eps 1', genre:'Drama Pendek Rural', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Sinematik Drama (Lighting Dramatis)', sceneCount:5, idea:'Wanita dermawan membantu warga desa menghadapi masalah mendadak dengan akhir mengharukan.', setting:'Halaman rumah kayu di pedesaan saat senja, cahaya hangat', negative:'blurry, distorted face, extra fingers, watermark, subtitles' },
-      affiliate: { title:'Etalase Jelita — Gamis Raincoat', genre:'UGC Affiliate Fashion', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Realistis Smartphone (Alami & UGC)', sceneCount:5, idea:'Hook hujan tiba-tiba, uji bahan anti air menetes, detail jahitan, ajakan cek keranjang kuning.', setting:'Jalan komplek teduh saat gerimis, pencahayaan natural', negative:'bad anatomy, plastic skin, logo overlay, text, lowres' },
-      edukasi: { title:'Konsistensi Kreator Faceless', genre:'Edukasi & Motivasi', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Editorial Fashion (Golden Hour)', sceneCount:4, idea:'Satu sistem kecil yang dikerjakan rutin setiap hari mengalahkan semangat sesaat.', setting:'Meja kerja minimalis dekat jendela, sinar pagi lembut', negative:'cluttered, noisy, watermark, deformed hands' }
+      drama: {
+        ...HANTU_TEMPLATE,
+        characters: HANTU_TEMPLATE.characters.map(c => ({ ...c })),
+        scenes: HANTU_TEMPLATE.scenes.map(s => ({ ...s }))
+      },
+      affiliate: {
+        title:'Etalase Jelita — Gamis Raincoat', genre:'UGC Affiliate Fashion', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Realistis Smartphone (Alami & UGC)', sceneCount:5,
+        idea:'Hook hujan tiba-tiba, uji bahan anti air menetes, detail jahitan, ajakan cek keranjang kuning.', setting:'Jalan komplek teduh saat gerimis, pencahayaan natural', negative:'bad anatomy, plastic skin, logo overlay, text, lowres',
+        characters: [{ name:'Jelita (Tokoh Utama)', desc:'Wanita Indonesia usia 28 tahun, hijab voal rapi, ekspresi ramah, konsisten di semua frame' }],
+        scenes: []
+      },
+      edukasi: {
+        title:'Konsistensi Kreator Faceless', genre:'Edukasi & Motivasi', ratio:'9:16 Vertikal (TikTok / Reels / Shorts)', style:'Editorial Fashion (Golden Hour)', sceneCount:4,
+        idea:'Satu sistem kecil yang dikerjakan rutin setiap hari mengalahkan semangat sesaat.', setting:'Meja kerja minimalis dekat jendela, sinar pagi lembut', negative:'cluttered, noisy, watermark, deformed hands',
+        characters: [{ name:'Narator (Tokoh Utama)', desc:'Kreator wanita Indonesia modern, busana rapi minimalis, ekspresi tenang, konsisten di semua frame' }],
+        scenes: []
+      }
     };
 
     const defaultState = () => ({
-      ...PRESETS.affiliate,
-      characters: [{ name:'Jelita (Tokoh Utama)', desc:'Wanita Indonesia usia 28 tahun, hijab voal rapi, ekspresi ramah, konsisten di semua frame' }],
-      scenes: [],
+      ...PRESETS.drama,
+      characters: PRESETS.drama.characters.map(c => ({ ...c })),
+      scenes: PRESETS.drama.scenes.map(s => ({ ...s })),
       lastSync: null
     });
 
@@ -246,14 +308,15 @@
         return {
           no: i+1,
           beat,
-          startFrame: `${base} Start frame: ${beat} — ${state.idea || 'opening shot'}. --no ${state.negative || 'blurry'}`,
-          endFrame: `${base} End frame: after motion transition, clear result of ${beat}. --no ${state.negative || 'blurry'}`,
+          startFrame: prevScenes[i]?.startFrame || `${base} Start frame: ${beat} — ${state.idea || 'opening shot'}. --no ${state.negative || 'blurry'}`,
+          endFrame: prevScenes[i]?.endFrame || `${base} End frame: after motion transition, clear result of ${beat}. --no ${state.negative || 'blurry'}`,
           vo: prevScenes[i]?.vo || `[Adegan ${i+1} - ${beat}] ${state.idea ? state.idea.split('.')[0] : 'Narasi singkat.'}`
         };
       });
     }
 
-    function buildScenes(){
+    function buildScenes(forceRegen = false){
+      if(forceRegen) state.scenes = [];
       createScenesData();
       saveState('Storyboard diperbarui');
       renderAll();
@@ -374,6 +437,20 @@
       return String(v).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
+    function applyPreset(key){
+      const preset = PRESETS[key];
+      if(!preset) return;
+      state = normalizeState({
+        ...state,
+        ...preset,
+        characters: preset.characters.map(c => ({ ...c })),
+        scenes: preset.scenes.map(s => ({ ...s }))
+      });
+      if(!state.scenes.length) createScenesData();
+      saveState('Preset diterapkan');
+      renderAll();
+    }
+
     document.querySelectorAll('.tab').forEach(btn=> btn.onclick = ()=>{
       document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
@@ -381,19 +458,14 @@
       if(btn.dataset.tab==='export') $('exportPreview').value = buildTxt();
     });
 
-    document.querySelectorAll('[data-preset]').forEach(btn=> btn.onclick = ()=>{
-      const preset = PRESETS[btn.dataset.preset];
-      if(!preset) return;
-      state = normalizeState({ ...state, ...preset, scenes: [] });
-      buildScenes();
-      toast('Preset diterapkan');
-    });
+    document.querySelectorAll('[data-preset]').forEach(btn=> btn.onclick = ()=> applyPreset(btn.dataset.preset));
+    $('btnAutoHantu').onclick = ()=> applyPreset('drama');
 
     $('btnAddChar').onclick = ()=>{ state.characters.push({name:'Karakter Baru', desc:''}); saveState('Karakter ditambahkan'); renderChars(); };
     $('btnSave').onclick = ()=>{ readInputs(); saveState('Proyek tersimpan'); };
     $('btnSyncTrends').onclick = syncTrends;
-    $('btnBuildScenes').onclick = ()=>{ buildScenes(); document.querySelector('[data-tab="storyboard"]').click(); };
-    $('btnRegenScenes').onclick = buildScenes;
+    $('btnBuildScenes').onclick = ()=>{ buildScenes(false); document.querySelector('[data-tab="storyboard"]').click(); };
+    $('btnRegenScenes').onclick = ()=> buildScenes(true);
     $('btnCopyVO').onclick = ()=> copyText(state.scenes.map(s=>s.vo).join('\n\n'));
     $('btnExportJson').onclick = ()=> triggerDownload(JSON.stringify(state, null, 2), 'application/json', 'studio-proyek.json');
     $('btnDownloadTxt').onclick = ()=> triggerDownload(buildTxt(), 'text/plain;charset=utf-8', 'studio-prompt-lengkap.txt');
